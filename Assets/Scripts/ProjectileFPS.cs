@@ -1,0 +1,34 @@
+using UnityEngine;
+
+public class ProjectileFPS : MonoBehaviour
+{
+    Rigidbody rb;
+    private bool hasImpacted;
+    [SerializeField, Range(1f,10f)] private float projectileSpeed, projectileLifeTime;
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        
+        Destroy(gameObject, projectileLifeTime);
+    }
+
+    private void Update()
+    {
+        rb.linearVelocity = transform.forward * projectileSpeed;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (hasImpacted) return;
+        hasImpacted = true;
+
+        Collider col = collision.collider;
+
+        if (col.TryGetComponent(out PracticeTargetFPS currentTarget))
+        {
+            currentTarget.RegisterHit();
+        }
+        Destroy(gameObject, projectileLifeTime);
+    }
+}
