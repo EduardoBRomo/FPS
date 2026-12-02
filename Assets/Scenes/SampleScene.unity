@@ -3172,6 +3172,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830133083}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1875480055 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6499423022580641993, guid: 353de8b253f6179438858121bc1472d0, type: 3}
+  m_PrefabInstance: {fileID: 6321332025740777104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0712cc73e3b69b746ab4d1861e86af0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &2026654436
 GameObject:
   m_ObjectHideFlags: 0
@@ -3663,7 +3674,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  speed: 0.17
+  speed: 0.15
   jumpForce: 5
   runSpeed: 0.3
   mouseSensitivity: 3.5
@@ -3679,6 +3690,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2236a8934410e8f4798c148c9e0162f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponFPS
+  weaponFiringMode: 0
+  prefabProjectile: {fileID: 1875480055}
+  cameraOrientation: {fileID: 1314013651}
   shoot: {fileID: 5980735081442568095, guid: f87f5da3f94cf984197fa2b11253e3d1, type: 3}
   reload: {fileID: 5686523458324494688, guid: f87f5da3f94cf984197fa2b11253e3d1, type: 3}
   switchWeapon1: {fileID: 8525569376229553840, guid: f87f5da3f94cf984197fa2b11253e3d1, type: 3}
@@ -3689,6 +3703,7 @@ MonoBehaviour:
   weaponRange: 5
   magazineSize: 30
   reloadTime: 3
+  ammoInInventory: 0
 --- !u!1001 &3199244610519248975
 PrefabInstance:
   m_ObjectHideFlags: 0
