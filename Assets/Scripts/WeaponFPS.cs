@@ -12,10 +12,10 @@ public class WeaponFPS : MonoBehaviour
     [SerializeField] InputActionReference shoot, reload, switchWeapon1, switchWeapon2;
     [SerializeField] LayerMask impactLayer;
     [SerializeField] private float weaponRange;
-    [SerializeField, Range(1, 30)] private int magazineSize;
+    [SerializeField, Range(1, 30)] private int magazineSize = 30;
     [SerializeField] private float reloadTime;
     [SerializeField] int ammoInInventory;
-    private int currentAmmo;
+    [SerializeField] private int currentAmmo;
     private bool reloading;
 
     private void Awake()
@@ -26,7 +26,10 @@ public class WeaponFPS : MonoBehaviour
 
     private void Update()
     {
-        Shoot();
+        if (shoot.action.WasPressedThisFrame())
+        {
+            Shoot();
+        }
     }
 
     private void ShowWeaponFiringMode()
@@ -71,6 +74,20 @@ public class WeaponFPS : MonoBehaviour
 
     private void ShootRayCast()
     {
+        bool hasImpacted = Physics.Raycast(cameraOrientation.position, cameraOrientation.forward, 
+            out RaycastHit impact, weaponRange, impactLayer, QueryTriggerInteraction.Ignore);
 
+        if (!hasImpacted)
+        {
+            Debug.Log("No hay ningun impacto registrado");
+            return;
+        }
+
+        Debug.DrawRay(cameraOrientation.position, cameraOrientation.forward * weaponRange, Color.purple, 1f);
+
+        if (impact.collider.TryGetComponent(out PracticeTargetFPS target))
+        {
+            target.RegisterHit();
+        }
     }
 }

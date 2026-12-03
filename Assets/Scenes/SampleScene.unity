@@ -3703,7 +3703,8 @@ MonoBehaviour:
   weaponRange: 5
   magazineSize: 30
   reloadTime: 3
-  ammoInInventory: 0
+  ammoInInventory: 100
+  currentAmmo: 0
 --- !u!1001 &3199244610519248975
 PrefabInstance:
   m_ObjectHideFlags: 0
