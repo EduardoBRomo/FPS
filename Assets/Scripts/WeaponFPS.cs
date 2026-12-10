@@ -30,6 +30,20 @@ public class WeaponFPS : MonoBehaviour
         {
             Shoot();
         }
+        if (reload.action.WasPressedThisFrame())
+        {
+            if (ammoInInventory >= 0)
+            {
+                Debug.Log("Recarga");
+                currentAmmo = magazineSize;
+                ammoInInventory = ammoInInventory - magazineSize;
+            }
+            
+        }
+        if (switchWeapon1.action.WasPressedThisFrame())
+        {
+            
+        }
     }
 
     private void ShowWeaponFiringMode()
@@ -62,6 +76,7 @@ public class WeaponFPS : MonoBehaviour
         }
 
         currentAmmo--;
+
         if (weaponFiringMode == WeaponFiringMode.RaycastWeapon)
         {
             ShootRayCast();
@@ -70,6 +85,8 @@ public class WeaponFPS : MonoBehaviour
         {
             Instantiate(prefabProjectile, cameraOrientation.position, cameraOrientation.rotation);
         }
+
+        Debug.Log($"{weaponFiringMode} | Magazine {currentAmmo} / {magazineSize}" + $"| in inventory {ammoInInventory}");
     }
 
     private void ShootRayCast()
@@ -80,10 +97,13 @@ public class WeaponFPS : MonoBehaviour
         if (!hasImpacted)
         {
             Debug.Log("No hay ningun impacto registrado");
+            Debug.DrawRay(cameraOrientation.position, cameraOrientation.forward * weaponRange, Color.red, 10f);
             return;
         }
 
-        Debug.DrawRay(cameraOrientation.position, cameraOrientation.forward * weaponRange, Color.purple, 1f);
+        Collider surface = impact.collider;
+        Debug.DrawRay(cameraOrientation.position, cameraOrientation.forward * weaponRange, Color.green, 10f);
+        Debug.Log($"Raycast impacta con {surface.name}", surface);
 
         if (impact.collider.TryGetComponent(out PracticeTargetFPS target))
         {
