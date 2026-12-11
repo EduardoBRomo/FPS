@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
 using System;
+using TMPro;
+using UnityEngine.SceneManagement;
 
 public class WeaponFPS : MonoBehaviour
 {
@@ -16,6 +18,7 @@ public class WeaponFPS : MonoBehaviour
     [SerializeField] private float reloadTime;
     [SerializeField, Range(0, 10)] int chargersLeft;
     [SerializeField] private int currentAmmo;
+    [SerializeField] private TMP_Text reloadText, noAmmoText, ammoText, targetsText, winnerText, loserText;
     private bool reloading;
     public int targetsDestroyed;
 
@@ -25,25 +28,31 @@ public class WeaponFPS : MonoBehaviour
         ShowWeaponFiringMode();
     }
 
+    private void Start()
+    {
+        reloadText.gameObject.SetActive(false);
+        noAmmoText.gameObject.SetActive(false);
+        winnerText.gameObject.SetActive(false);
+        loserText.gameObject.SetActive(false);
+        targetsText.text = "Dianas destruidas: " + targetsDestroyed + " de 12";
+    }
+
     private void Update()
     {
+        ammoText.text = "Balas: " + currentAmmo + "\nTamaño del cargador: " + magazineSize + "\nCargadores: " + chargersLeft;
+        targetsText.text = "Dianas destruidas: " + targetsDestroyed + " de 12";
+
         if (shoot.action.WasPressedThisFrame())
         {
             Shoot();
         }
+
         if (reload.action.WasPressedThisFrame())
         {
-            if (chargersLeft > 0)
+            if (!reloading && chargersLeft > 0 && currentAmmo < magazineSize)
             {
-                Debug.Log("Recarga");
-                currentAmmo = magazineSize;
-                chargersLeft--;
+                StartCoroutine(ReloadWeapon());
             }
-            else
-            {
-                Debug.Log("I need more bullets");
-            }
-            
         }
 
         if (switchWeapon1.action.WasPressedThisFrame())
@@ -54,6 +63,19 @@ public class WeaponFPS : MonoBehaviour
         if (switchWeapon2.action.WasPressedThisFrame())
         {
             weaponFiringMode = WeaponFiringMode.ProjectileWeapon;
+        }
+
+        if (targetsDestroyed == 12)
+        {
+            winnerText.gameObject.SetActive(true);
+            StartCoroutine(EndGame());
+        }
+        
+        if (targetsDestroyed != 12 && currentAmmo == 0 && chargersLeft == 0)
+        {
+            loserText.gameObject.SetActive(true);
+            loserText.text = "Has perdido pero has destruido " + targetsDestroyed + " dianas.";
+            StartCoroutine(EndGame());
         }
     }
 
@@ -80,10 +102,21 @@ public class WeaponFPS : MonoBehaviour
 
     private void Shoot()
     {
+        if (reloading)
+        {
+            Debug.Log("No puedes disparar mientras recargas");
+            return;
+        }
+
         if (currentAmmo == 0)
         {
             Debug.Log("Cargador vacío");
+            noAmmoText.gameObject.SetActive(true);
             return;
+        }
+        else
+        {
+            noAmmoText.gameObject.SetActive(false);
         }
 
         currentAmmo--;
@@ -119,7 +152,6 @@ public class WeaponFPS : MonoBehaviour
         if (impact.collider.TryGetComponent(out PracticeTargetFPS target))
         {
             target.RegisterHit();
-            AddPoints();
         }
     }
 
@@ -127,5 +159,33 @@ public class WeaponFPS : MonoBehaviour
     {
         targetsDestroyed++;
         Debug.Log("Has destruido " + targetsDestroyed + " dianas");
+    }
+
+    private IEnumerator ReloadWeapon()
+    {
+        reloading = true;
+
+        reloadText.gameObject.SetActive(true);
+
+        Debug.Log("Recargando");
+
+        yield return new WaitForSeconds(reloadTime);
+
+        currentAmmo = magazineSize;
+        chargersLeft--;
+
+        reloading = false;
+
+        Debug.Log("Recarga completa");
+        reloadText.gameObject.SetActive(false);
+        noAmmoText.gameObject.SetActive(false);
+
+        ShowWeaponFiringMode();
+    }
+
+    private IEnumerator EndGame()
+    {
+        yield return new WaitForSeconds(reloadTime * 2);
+        SceneManager.LoadScene("SampleScene");
     }
 }

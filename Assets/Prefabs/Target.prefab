@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 128d254477f723d49a90b49735108764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PracticeTargetFPS
+  hitMaterial: {fileID: 0}
 --- !u!1 &4136297833266260508
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,6 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 128d254477f723d49a90b49735108764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PracticeTargetFPS
+  hitMaterial: {fileID: 2100000, guid: 22b873d7e06798e4f82131e6f689d051, type: 2}
 --- !u!64 &2527895634533390667
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -335,6 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 128d254477f723d49a90b49735108764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PracticeTargetFPS
+  hitMaterial: {fileID: 0}
 --- !u!1 &7585883799300225375
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,3 +441,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 128d254477f723d49a90b49735108764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PracticeTargetFPS
+  hitMaterial: {fileID: 0}

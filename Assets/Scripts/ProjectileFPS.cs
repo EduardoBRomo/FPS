@@ -5,16 +5,12 @@ public class ProjectileFPS : MonoBehaviour
     Rigidbody rb;
     private bool hasImpacted;
 
-    private WeaponFPS weapon;
-
     [SerializeField, Range(1f, 20f)] private float projectileSpeed;
     [SerializeField, Range(1f, 10f)] private float projectileLifeTime;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-
-        weapon = FindFirstObjectByType<WeaponFPS>();
 
         Destroy(gameObject, projectileLifeTime);
     }
@@ -34,11 +30,6 @@ public class ProjectileFPS : MonoBehaviour
         if (col.TryGetComponent(out PracticeTargetFPS currentTarget))
         {
             currentTarget.RegisterHit();
-
-            if (weapon != null)
-            {
-                weapon.AddPoints();
-            }
         }
 
         Destroy(gameObject);
