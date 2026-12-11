@@ -14,9 +14,10 @@ public class WeaponFPS : MonoBehaviour
     [SerializeField] private float weaponRange;
     [SerializeField, Range(1, 30)] private int magazineSize = 30;
     [SerializeField] private float reloadTime;
-    [SerializeField] int ammoInInventory;
+    [SerializeField, Range(0, 10)] int chargersLeft;
     [SerializeField] private int currentAmmo;
     private bool reloading;
+    public int targetsDestroyed;
 
     private void Awake()
     {
@@ -32,23 +33,33 @@ public class WeaponFPS : MonoBehaviour
         }
         if (reload.action.WasPressedThisFrame())
         {
-            if (ammoInInventory >= 0)
+            if (chargersLeft > 0)
             {
                 Debug.Log("Recarga");
                 currentAmmo = magazineSize;
-                ammoInInventory = ammoInInventory - magazineSize;
+                chargersLeft--;
+            }
+            else
+            {
+                Debug.Log("I need more bullets");
             }
             
         }
+
         if (switchWeapon1.action.WasPressedThisFrame())
         {
-            
+            weaponFiringMode = WeaponFiringMode.RaycastWeapon;
+        }
+
+        if (switchWeapon2.action.WasPressedThisFrame())
+        {
+            weaponFiringMode = WeaponFiringMode.ProjectileWeapon;
         }
     }
 
     private void ShowWeaponFiringMode()
     {
-        Debug.Log($"{weaponFiringMode} | Magazine {currentAmmo} / {magazineSize}" + $"| in inventory {ammoInInventory}");
+        Debug.Log($"{weaponFiringMode} | Magazine {currentAmmo} / {magazineSize}" + $"| in inventory {chargersLeft}");
     }
 
     private void OnEnable()
@@ -86,7 +97,7 @@ public class WeaponFPS : MonoBehaviour
             Instantiate(prefabProjectile, cameraOrientation.position, cameraOrientation.rotation);
         }
 
-        Debug.Log($"{weaponFiringMode} | Magazine {currentAmmo} / {magazineSize}" + $"| in inventory {ammoInInventory}");
+        Debug.Log($"{weaponFiringMode} | Magazine {currentAmmo} / {magazineSize}" + $"| in inventory {chargersLeft}");
     }
 
     private void ShootRayCast()
@@ -108,6 +119,13 @@ public class WeaponFPS : MonoBehaviour
         if (impact.collider.TryGetComponent(out PracticeTargetFPS target))
         {
             target.RegisterHit();
+            AddPoints();
         }
+    }
+
+    public void AddPoints()
+    {
+        targetsDestroyed++;
+        Debug.Log("Has destruido " + targetsDestroyed + " dianas");
     }
 }

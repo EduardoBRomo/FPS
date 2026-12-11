@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3902116443544140506}
   - component: {fileID: 6499423022580641993}
   - component: {fileID: 3968255171896545631}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0712cc73e3b69b746ab4d1861e86af0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  projectileSpeed: 10
+  projectileSpeed: 20
   projectileLifeTime: 2
 --- !u!54 &3968255171896545631
 Rigidbody:
